@@ -215,21 +215,21 @@ def trade():
         symbols = option_symbols(key)
         print("option symbols found", len(symbols))
         plan = []
-        for und in ["SPY", "QQQ", "IWM", "DIA", "AAPL", "MSFT", "NVDA",
+        for und in ["SPY", "QQQ", "IWM", "GLD", "AAPL", "MSFT", "NVDA",
                     "AMZN", "META", "GOOGL", "AMD", "TSLA"]:
             try:
                 spot = yahoo_price(und)
             except Exception as e:
                 print("price fail", und, e); continue
             print(und, "spot", spot)
-            qty = "2" if und in ("SPY", "QQQ", "IWM", "DIA") else "1"
+            qty = "2" if und in ("SPY", "QQQ", "IWM", "GLD") else "1"
             plan.append((pick_option(symbols, und, "C", spot, 1.02), qty))
             if und in ("SPY", "QQQ"):
                 plan.append((pick_option(symbols, und, "P", spot, 0.98), qty))
         for i, (sym, qty) in enumerate(plan):
             if sym in held:
                 print("skip held", sym); ok += 1; continue
-            if order(key, sym, "buy", qty, "%s-%s-opt-%02d" % (SLUG[:14], date.today().strftime("%m%d"), i)):
+            if order(key, sym, "buy", qty, "%s-%s-opt2-%02d" % (SLUG[:14], date.today().strftime("%m%d"), i)):
                 ok += 1
     print("orders ok", ok)
     s, t = req("GET", "/v1/positions", key=key)
