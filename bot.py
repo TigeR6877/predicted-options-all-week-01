@@ -209,7 +209,7 @@ def trade():
         for i, (sym, side, qty) in enumerate(plan):
             if sym in held:
                 print("skip held", sym); ok += 1; continue
-            if order(key, sym, side, qty, "%s-fx-%02d" % (SLUG[:20], i)):
+            if order(key, sym, side, qty, "%s-%s-fx-%02d" % (SLUG[:14], date.today().strftime("%m%d"), i)):
                 ok += 1
     else:
         symbols = option_symbols(key)
@@ -229,7 +229,7 @@ def trade():
         for i, (sym, qty) in enumerate(plan):
             if sym in held:
                 print("skip held", sym); ok += 1; continue
-            if order(key, sym, "buy", qty, "%s-opt-%02d" % (SLUG[:20], i)):
+            if order(key, sym, "buy", qty, "%s-%s-opt-%02d" % (SLUG[:14], date.today().strftime("%m%d"), i)):
                 ok += 1
     print("orders ok", ok)
     s, t = req("GET", "/v1/positions", key=key)
