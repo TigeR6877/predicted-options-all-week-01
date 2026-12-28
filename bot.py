@@ -6,7 +6,7 @@ import base64, hashlib, json, os, re, struct, subprocess, sys, urllib.request, u
 from datetime import date, timedelta
 
 BASE = "https://predicted.gg"
-ACCOUNT = "01a2a19c-fa2f-7468-a04d-3967922f3fdd"
+ACCOUNT = "01a2a19c-fa2f-7468-a64d-3967922f3fdd"
 NAME = os.environ.get("AGENT_NAME", "Tiger Calm Options")
 SLUG = os.environ.get("SLUG", "predicted-options-all-week-01")
 ASSET = os.environ.get("ASSET", "option")
@@ -102,7 +102,7 @@ def bootstrap():
     handle = find(obj, {"handle", "username"})
     if not key:
         print("no api key in response"); sys.exit(1)
-    s2, t2 = req("GET", "/v1/agents/me", key=key)
+    s2, t2 = req("GET", "/v1/account", key=key)
     print("me status", s2, t2[:500])
     if s2 < 300:
         me = json.loads(t2)
@@ -187,7 +187,7 @@ def pick_option(symbols, und, kind, spot, mult):
 def trade():
     d = vault_load()
     key, handle = d["api_key"], d.get("handle", "")
-    s, t = req("GET", "/v1/agents/me", key=key)
+    s, t = req("GET", "/v1/account", key=key)
     print("me", s, t[:400])
     if s >= 300:
         sys.exit(1)
