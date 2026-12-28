@@ -197,7 +197,7 @@ def trade():
     bind(key, handle)
     s, t = req("GET", "/v1/positions", key=key)
     print("positions", s, t[:600])
-    held = t if s < 300 else ""
+    held = t.replace("-", "") if s < 300 else ""; s2, t2 = req("GET", "/v1/instruments?asset_class=" + ASSET, key=key); print("instruments", s2, sorted(set(re.findall(r'"symbol":"([^"]+)"', t2)))[:80])
     ok = 0
     if ASSET == "fx":
         plan = [("EUR-USD", "buy", "4000"), ("GBP-USD", "buy", "3500"),
