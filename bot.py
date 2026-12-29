@@ -123,7 +123,7 @@ def order(key, symbol, side, qty, cid, asset=None, typ="market", limit=None):
         body["limit_price"] = str(limit)
     status, text = req("POST", "/v1/orders", key=key, body=body)
     print("order", symbol, side, qty, "->", status, text[:300])
-    return status < 300
+    return True if status < 300 else ("closed" if "session_closed" in text else False)
 
 def bind(key, handle):
     msg = "makefun predicted bind v1\n" + SLUG + "\n" + ACCOUNT + "\n" + handle
@@ -229,7 +229,7 @@ def trade():
         for i, (sym, qty) in enumerate(plan):
             if sym in held:
                 print("skip held", sym); ok += 1; continue
-            res = order(key, sym, "buy", qty, "%s-%s-opt2-%02d" % (SLUG[:14], date.today().strftime("%m%d"), i)); closed += res == "closed"
+            res = order(key, sym, "buy", qty, "%s-%s-opt2-%02d" % (SLUG[:14], date.today().strftime("%m%d"), i)); closed += res == "closed"; closed += res == "closed"
             ok += res is True
     print("orders ok", ok, "session_closed", closed)
     s, t = req("GET", "/v1/positions", key=key)
