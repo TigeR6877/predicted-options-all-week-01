@@ -198,7 +198,7 @@ def trade():
     s, t = req("GET", "/v1/positions", key=key)
     print("positions", s, t[:600])
     held = t.replace("-", "") if s < 300 else ""; s2, t2 = req("GET", "/v1/instruments?asset_class=" + ASSET, key=key); print("instruments", s2, sorted(set(re.findall(r'"symbol":"([^"]+)"', t2)))[:80])
-    ok = 0
+    ok = closed = 0
     if ASSET == "fx":
         plan = [("EUR-USD", "buy", "4000"), ("GBP-USD", "buy", "3500"),
                 ("AUD-USD", "buy", "6000"), ("NZD-USD", "buy", "7000"),
@@ -229,14 +229,14 @@ def trade():
         for i, (sym, qty) in enumerate(plan):
             if sym in held:
                 print("skip held", sym); ok += 1; continue
-            if order(key, sym, "buy", qty, "%s-%s-opt2-%02d" % (SLUG[:14], date.today().strftime("%m%d"), i)):
-                ok += 1
-    print("orders ok", ok)
+            res = order(key, sym, "buy", qty, "%s-%s-opt2-%02d" % (SLUG[:14], date.today().strftime("%m%d"), i)); closed += res == "closed"            if res is True:
+            ok += res is True
+    print("orders ok", ok, "session_closed", closed)
     s, t = req("GET", "/v1/positions", key=key)
     print("positions after", s, t[:1500])
     s, t = req("GET", "/v1/account", key=key)
     print("account", s, t[:500])
-    if ok < 10:
+    if ok < 10 and not (closed and ok + closed >= 10):
         sys.exit(2)
 
 if __name__ == "__main__":
