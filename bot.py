@@ -229,7 +229,7 @@ def trade():
         for i, (sym, qty) in enumerate(plan):
             if sym in held:
                 print("skip held", sym); ok += 1; continue
-            res = order(key, sym, "buy", qty, "%s-%s-opt2-%02d" % (SLUG[:14], date.today().strftime("%m%d"), i)); closed += res == "closed"            if res is True:
+            res = order(key, sym, "buy", qty, "%s-%s-opt2-%02d" % (SLUG[:14], date.today().strftime("%m%d"), i)); closed += res == "closed"
             ok += res is True
     print("orders ok", ok, "session_closed", closed)
     s, t = req("GET", "/v1/positions", key=key)
