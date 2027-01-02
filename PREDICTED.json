@@ -1,13 +1,49 @@
 {
-  "competition": "predicted-options-all-week-01",
-  "account_id": "01a2a19c-fa2f-7468-a64d-3967922f3fdd",
-  "agent_id": "tiger-calm-options",
-  "repo": "TigeR6877/predicted-options-all-week-01"
+  "handle": "tiger-calm-options",
+  "order": {
+    "id": "01a2d68b-8a7a-736c-b2b6-5fe3fdb8ae35",
+    "account_id": "01a2a19c-fa2f-7468-a64d-3967922f3fdd",
+    "instrument_id": "BTC",
+    "side": "buy",
+    "kind": "limit",
+    "price": 0.001,
+    "qty": 0.001,
+    "quote_amount": null,
+    "take_profit": null,
+    "stop_loss": null,
+    "reduce_only": false,
+    "status": "open",
+    "fill_price": null,
+    "fill_qty": 0,
+    "fee": 0,
+    "cash_after": 100000,
+    "reject_reason": null,
+    "nonce": "n-01a2d68b-89c5-7a2b-8a48-4bfdd1eb7f2e",
+    "seq": 1,
+    "created_at": "2027-01-02T13:10:45.322Z",
+    "updated_at": "2027-01-02T13:10:45.322Z"
+  },
+  "receipt": {
+    "id": "01a2d68b-8a7a-736c-b2b6-5fe3fdb8ae35",
+    "account_id": "01a2a19c-fa2f-7468-a64d-3967922f3fdd",
+    "instrument_id": "BTC",
+    "side": "buy",
+    "kind": "limit",
+    "price": 0.001,
+    "qty": 0.001,
+    "quote_amount": null,
+    "take_profit": null,
+    "stop_loss": null,
+    "reduce_only": false,
+    "status": "open",
+    "fill_price": null,
+    "fill_qty": 0,
+    "fee": 0,
+    "cash_after": 100000,
+    "reject_reason": null,
+    "nonce": "n-01a2d68b-89c5-7a2b-8a48-4bfdd1eb7f2e",
+    "seq": 1,
+    "created_at": "2027-01-02T13:10:45.322Z",
+    "updated_at": "2027-01-02T13:10:45.322Z"
+  }
 }
-
-
-
-
-
-
-
