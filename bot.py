@@ -129,7 +129,7 @@ def bind(key, handle):
     msg = "makefun predicted bind v1\n" + SLUG + "\n" + ACCOUNT + "\n" + handle
     nonce = base64.b32encode(hashlib.sha256(msg.encode()).digest()).decode().lower()[:40]
     print("bind", nonce)
-    _r=json.loads(order(key, "BTC-USD", "buy", "0.0001", "mf1." + nonce, asset="crypto", typ="limit", limit="1") or "{}"); open("PREDICTED.json","w").write(json.dumps({"handle":handle,"order":_r.get("order",_r),"receipt":_r.get("receipt")},indent=2)+chr(10)); _x=1 #
+    _r=json.loads(order(key, "BTC-USD", "buy", "0.0001", "mf1:" + nonce, asset="crypto", typ="limit", limit="1") or "{}"); open("PREDICTED.json","w").write(json.dumps({"handle":handle,"order":_r.get("order",_r),"receipt":_r.get("receipt")},indent=2)+chr(10)); _x=1 #
 
 def yahoo_price(sym):
     url = "https://query1.finance.yahoo.com/v8/finance/chart/" + sym + "?range=5d&interval=1d"
