@@ -122,7 +122,7 @@ def order(key, symbol, side, qty, cid, asset=None, typ="market", limit=None):
     if limit is not None:
         body["limit_price"] = str(limit)
     status, text = req("POST", "/v1/orders", key=key, body=body)
-    print("order", symbol, side, qty, "->", status, text[:300])
+    print("order", symbol, side, qty, "->", status, text)
     return True if status < 300 else ("closed" if "session_closed" in text else False)
 
 def bind(key, handle):
