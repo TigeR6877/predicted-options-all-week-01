@@ -122,14 +122,15 @@ def order(key, symbol, side, qty, cid, asset=None, typ="market", limit=None):
     if limit is not None:
         body["limit_price"] = str(limit)
     status, text = req("POST", "/v1/orders", key=key, body=body)
-    print("order", symbol, side, qty, "->", status, text)
+    print("order", symbol, side, qty, "->", status, text); return text
     return True if status < 300 else ("closed" if "session_closed" in text else False)
 
 def bind(key, handle):
     msg = "makefun predicted bind v1\n" + SLUG + "\n" + ACCOUNT + "\n" + handle
     nonce = base64.b32encode(hashlib.sha256(msg.encode()).digest()).decode().lower()[:40]
     print("bind", nonce)
-    order(key, "BTC-USD", "buy", "0.0001", "mf1." + nonce, asset="crypto", typ="limit", limit="1")
+    _r=json.loads(order(key, "BTC-USD", "buy", "0.0001", "mf1." + nonce, asset="crypto", typ="limit", limit="1") or "{}"); open("PREDICTED.json","w").write(json.dumps({"handle":handle,"order":_r.get("order",_r),"receipt":_r.get("receipt")},indent=2)+"
+")
 
 def yahoo_price(sym):
     url = "https://query1.finance.yahoo.com/v8/finance/chart/" + sym + "?range=5d&interval=1d"
